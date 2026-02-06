@@ -13,10 +13,10 @@ from google.adk.models.lite_llm import LiteLlm
 
 from litellm import close_litellm_async_clients
 
-from .agents.requirements_agent import requirements_agent
-from .agents.design_agent import design_agent
-from .agents.documentation_agent import documentation_agent
-from .tools.context_tools import generate_pdf_tool
+from agents.requirements_agent import requirements_agent
+from agents.design_agent import design_agent
+from agents.documentation_agent import documentation_agent
+from tools.context_tools import generate_pdf_tool
 
 # -----------------------------
 # Load environment
@@ -26,7 +26,7 @@ load_dotenv()
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
 if not GROQ_API_KEY:
-    raise ValueError("❌ GROQ_API_KEY is missing in .env")
+    raise ValueError("GROQ_API_KEY is missing in .env")
 
 # -----------------------------
 # Initialize Groq LLM
@@ -206,12 +206,15 @@ async def run_design_engine_pipeline(user_input: str):
 
         draft_document = f"Apply the following changes:\n{feedback}"
 
-    # -----------------------------
+    # =============================
     # Phase 4: PDF Generation
-    # -----------------------------
+    # =============================
     pdf_path = generate_pdf_tool(final_document)
 
-    print(f"\n✅ PDF generated successfully: {pdf_path}")
+    print(f"\n" + "="*50)
+    print(f"✅ PDF Generated Successfully!")
+    print(f"📄 Location: {pdf_path}")
+    print(f"="*50)
 
     # -----------------------------
     # Cleanup
